@@ -865,3 +865,38 @@ body {
     .more-awards-list small { font-size: .74rem; line-height: 1.3; }
     .press-card { padding: 1rem 1.1rem; }
 }
+
+/* ---------- Chat en móvil (sobre todo iPhone / Safari) ---------- */
+/* Los mensajes no se encogen: en Safari se aplastaban y se pisaban unos con otros */
+.chat-body > * { flex-shrink: 0; }
+/* 16px evita que el iPhone haga zoom al escribir (eso lo hacía ver todo enorme) */
+.chat-input input { font-size: 16px; }
+@media (max-width: 576px) {
+    .chat-panel {
+        left: 10px; right: 10px; bottom: 10px; width: auto; max-width: none;
+        height: calc(100vh - 20px); height: calc(100dvh - 20px); max-height: none;
+        border-radius: 20px;
+    }
+    .chat-header { padding: .6rem .75rem; gap: .6rem; }
+    .chat-header img { width: 34px; height: 34px; }
+    .chat-header strong { font-size: .95rem; }
+    .chat-header small { font-size: .75rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-header > div { min-width: 0; }
+    .chat-wa { width: 34px; height: 34px; }
+    .chat-close { width: 32px; height: 32px; font-size: 1rem; }
+    .chat-body { padding: .8rem .7rem; gap: .5rem; }
+    .msg { max-width: 88%; padding: .55rem .8rem; font-size: .9rem; line-height: 1.4; border-radius: 16px; }
+    .msg .price { font-size: 1.15rem; }
+    .msg a.msg-btn { padding: .55rem .9rem; font-size: .9rem; margin-top: .5rem; }
+    .lead-card { padding: .55rem .7rem; font-size: .88rem; }
+    .chat-quick { padding: .5rem .6rem; gap: .35rem; }
+    .quick { font-size: .8rem; padding: .3rem .7rem; }
+    .chat-input { padding: .55rem; gap: .4rem; padding-bottom: max(.55rem, env(safe-area-inset-bottom)); }
+    .chat-input input { padding: .5rem .9rem; }
+    .chat-input button { width: 40px; height: 40px; }
+    /* Con el chat abierto, fuera el botón de WhatsApp de debajo */
+    body:has(.chat-panel.open) .fab-wa, body:has(.chat-panel.open) .chat-nudge { display: none; }
+    /* Globito de aviso más discreto */
+    .chat-nudge { max-width: 165px; right: 78px; bottom: 18px; }
+    .nudge-text { font-size: .78rem; padding: .55rem .75rem; }
+}
