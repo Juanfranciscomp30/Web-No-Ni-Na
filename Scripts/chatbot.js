@@ -40,20 +40,14 @@ const FAQS = [
     {
         id: "zona",
         q: "¿Hasta dónde os desplazáis?",
-        a: "Somos de Málaga y tocamos en toda la provincia y la Costa del Sol. También salimos fuera: hemos tocado en Granada y en Burgos. Dinos dónde es y te damos precio con el desplazamiento incluido.",
-        keys: ["zona", "donde", "desplaz", "viaj", "lejos", "provincia", "pueblo", "sitio", "malaga", "alhaurin", "kilometro"]
+        a: "Por toda la geografía española. Somos de Málaga y ya hemos tocado en gran parte de España. Dinos dónde es tu fiesta y te damos precio con el desplazamiento incluido.",
+        keys: ["zona", "donde", "desplaz", "viaj", "lejos", "provincia", "pueblo", "sitio", "malaga", "alhaurin", "kilometro", "espana", "fuera"]
     },
     {
         id: "reserva",
         q: "¿Cómo reservo la fecha?",
         a: "Súper fácil: nos escribes por WhatsApp, te pasamos el presupuesto y, cuando lo confirmes, la fecha queda guardada para ti.",
         keys: ["reserv", "contratar", "contrato", "senal", "confirmar", "apalabrar", "bloquear"]
-    },
-    {
-        id: "pago",
-        q: "¿Cómo se paga?",
-        a: "Normalmente una señal al reservar y el resto el día del evento. Transferencia, Bizum o efectivo.",
-        keys: ["pago", "pagar", "bizum", "transferencia", "efectivo", "tarjeta", "factura"]
     },
     {
         id: "sorpresa",
@@ -64,8 +58,8 @@ const FAQS = [
     {
         id: "premios",
         q: "¿Habéis ganado algún premio?",
-        a: "¡Unos cuantos! 🏆 Mejor Charanga y Mejor Percusión 2025 en el Festival Nacional de Charangas de Poza de la Sal (Burgos), y Primer Premio en el VI Festival de Charangas Villa de Padul 2026. En 2026 volvimos a Poza como charanga invitada. Tienes los vídeos en la sección de Premios.",
-        keys: ["premio", "premios", "ganado", "ganador", "concurso", "festival", "campeon", "mejor charanga", "poza", "padul", "trofeo", "logro"]
+        a: "¡Unos cuantos: 12! 🏆 Mejor Charanga y Mejor Percusión 2025 en el Festival Nacional de Charangas de Poza de la Sal (Burgos) y Primer Premio en el VI Festival de Charangas Villa de Padul 2026. En 2024: Primer Premio, Mejor Megáfono y Mejor Viento Madera en el III Vikiconcurso de Charangas de Alcalá de Henares, y Tercer Premio y Mejor Percusión en el IX Concurso Nacional de Charangas de Sotrondio (Asturias). En Padul también nos llevamos el Premio a la Obra Obligada y un Tercer Premio, y ganamos el concurso You Rock Málaga en 2021 y 2022. En 2026 volvimos a Poza como charanga invitada. Tienes los vídeos en la sección de Premios.",
+        keys: ["premio", "premios", "ganado", "ganador", "concurso", "festival", "campeon", "mejor charanga", "poza", "padul", "trofeo", "logro", "megafono", "vikiconcurso", "alcala", "sotrondio", "asturias", "you rock", "yourock"]
     }
 ];
 
@@ -287,7 +281,7 @@ const Chat = (() => {
         toggle.setAttribute("aria-expanded", "true");
         if (!started) {
             started = true;
-            await botSay("¡Hola! Soy <strong>NoNiBot</strong> 🐰🎺 de la charanga ganadora de <strong>Mejor Charanga 2025</strong> 🏆", 450);
+            await botSay("¡Hola! Soy <strong>NoNiBot</strong> 🦘🎺 el nuevo componente de la charanga <strong>NO NI NA </strong> ", 450);
             if (mode === "contratar") return startLead();
             await botSay("¿Tienes una boda, feria, despedida o fiesta? Te pongo <strong>directo en WhatsApp con la charanga</strong> en menos de un minuto.", 600);
             mainMenu();
