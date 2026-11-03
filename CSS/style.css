@@ -920,3 +920,15 @@ body {
 /* ---------- Chat: botones de la cabecera sin deformarse ---------- */
 .chat-wa, .chat-close { flex: 0 0 auto; aspect-ratio: 1; }
 .chat-wa svg { flex-shrink: 0; }
+
+/* Selector de fecha: que no se salga de la burbuja (Safari da al campo de fecha un ancho mínimo propio) */
+.msg:has(.date-pick) { width: 88%; }
+.date-pick { min-width: 0; width: 100%; grid-template-columns: minmax(0, 1fr); }
+.date-pick > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.date-pick .chat-date {
+    display: block; width: 100%; max-width: 100%; min-width: 0;
+    -webkit-appearance: none; appearance: none;
+    text-align: left; line-height: 1.3;
+}
+.date-pick .chat-date::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.date-pick .chat-date::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .8; }
