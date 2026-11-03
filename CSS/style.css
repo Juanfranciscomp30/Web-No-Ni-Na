@@ -900,3 +900,23 @@ body {
     .chat-nudge { max-width: 165px; right: 78px; bottom: 18px; }
     .nudge-text { font-size: .78rem; padding: .55rem .75rem; }
 }
+
+/* ---------- Chat: selector de fecha con botón de confirmar ---------- */
+.date-pick { display: grid; gap: .5rem; min-width: 210px; }
+.date-pick label { font-weight: 600; }
+.date-pick .chat-date {
+    width: 100%; background: rgba(0, 0, 0, .45); border: 1px solid rgba(0, 212, 255, .6);
+    border-radius: 12px; padding: .5rem .7rem; color: #fff; color-scheme: dark;
+    font: inherit; font-size: 16px; min-height: 44px;
+}
+.date-ok {
+    border: 0; border-radius: 50px; padding: .55rem 1rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--pink), var(--blue)); color: #000;
+    transition: opacity .2s, transform .2s;
+}
+.date-ok:disabled { opacity: .35; cursor: not-allowed; }
+.date-ok:not(:disabled):hover { transform: scale(1.03); }
+
+/* ---------- Chat: botones de la cabecera sin deformarse ---------- */
+.chat-wa, .chat-close { flex: 0 0 auto; aspect-ratio: 1; }
+.chat-wa svg { flex-shrink: 0; }

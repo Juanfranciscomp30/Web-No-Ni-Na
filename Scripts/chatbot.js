@@ -163,6 +163,8 @@ const Chat = (() => {
     }
 
     async function next(value) {
+        // Si quedaba un selector de fecha sin usar, se quita
+        body.querySelectorAll(".date-pick").forEach(c => c.closest(".msg").remove());
         if (step === "evento") {
             lead.evento = value;
             step = "fecha";
@@ -201,16 +203,29 @@ const Chat = (() => {
     }
 
     function pickDate() {
-        // Selector de fecha nativo dentro del chat
-        const d = add(`<input type="date" class="chat-date" min="${new Date().toISOString().split("T")[0]}">`, "user");
-        const inp = d.querySelector("input");
-        inp.focus();
-        try { inp.showPicker && inp.showPicker(); } catch (e) { /* algunos navegadores no lo permiten */ }
-        inp.addEventListener("change", () => {
+        // Selector de fecha dentro del chat. La fecha NO se envía sola:
+        // el cliente la elige y pulsa "Confirmar fecha" (antes algunos
+        // navegadores la daban por buena nada más abrir el calendario).
+        const hoy = new Date().toISOString().split("T")[0];
+        const card = add(`
+            <div class="date-pick">
+                <label for="chat-date-input">Elige el día de tu fiesta 📅</label>
+                <input type="date" id="chat-date-input" class="chat-date" min="${hoy}">
+                <button type="button" class="date-ok" disabled>Confirmar fecha</button>
+            </div>`, "bot");
+        const inp = card.querySelector("input");
+        const ok = card.querySelector(".date-ok");
+        const refresh = () => { ok.disabled = !inp.value || inp.value < hoy; };
+        inp.addEventListener("input", refresh);
+        inp.addEventListener("change", refresh);
+        ok.addEventListener("click", () => {
+            if (ok.disabled || step !== "fecha") return;
             const txt = new Date(inp.value + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-            d.textContent = txt;
+            card.remove();
+            addUser(txt);
             next(txt);
-        }, { once: true });
+        });
+        body.scrollTop = body.scrollHeight;
     }
 
     async function finishLead() {
