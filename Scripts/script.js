@@ -12,7 +12,8 @@ const isTouch = window.matchMedia("(hover: none)").matches;
     set("fab-wa", "href", waLink());
     set("contact-tel", "href", `tel:+${NONINA.whatsapp}`);
     set("tel-text", "textContent", NONINA.telefonoVisible);
-    set("contact-mail", "href", `mailto:${NONINA.email}`);
+    set("contact-mail", "href", esMovil ? mailtoLink() : gmailLink());
+    if (!esMovil) { set("contact-mail", "target", "_blank"); set("contact-mail", "rel", "noopener"); }
     set("mail-text", "textContent", NONINA.email);
     set("contact-ig", "href", NONINA.instagram);
     set("contact-tt", "href", NONINA.tiktok);
@@ -155,7 +156,7 @@ window.fireConfetti = function (origin) {
     if (reduceMotion) return;
     const r = (origin || document.body).getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + Math.min(r.height / 2, innerHeight / 2);
-    const colors = ["#ff00ff", "#00d4ff", "#ffffff", "#ff66ff", "#66e5ff"];
+    const colors = ["#ff00ff", "#2f86ff", "#ffffff", "#ff66ff", "#8dbaff"];
     for (let i = 0; i < 70; i++) {
         const c = document.createElement("div");
         c.className = "confetti";
@@ -204,7 +205,7 @@ document.getElementById("cta-btn").addEventListener("click", e => {
             v: 0.3 + Math.random() * 0.8,
             a: Math.random() * Math.PI * 2,
             sym: symbols[Math.random() < 0.85 ? Math.floor(Math.random() * 4) : 4 + Math.floor(Math.random() * 2)],
-            c: Math.random() < 0.5 ? "#ff00ff" : "#00d4ff",
+            c: ["#ff00ff", "#2f86ff", "#ffffff"][Math.floor(Math.random() * 3)],
             o: 0.15 + Math.random() * 0.35
         };
     }
@@ -275,7 +276,18 @@ document.getElementById("cta-btn").addEventListener("click", e => {
     $("send-mail").addEventListener("click", () => {
         if (!validate()) return feedback("Revisa los campos marcados en rojo 👆", "err");
         const subject = `Presupuesto ${$("f-evento").value} - ${$("f-nombre").value.trim()}`;
-        location.href = `mailto:${NONINA.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessage())}`;
-        feedback("Abriendo tu correo con el mensaje preparado ✉️", "ok");
+        const body = buildMessage();
+        abrirCorreo(subject, body);
+        fb.className = "form-feedback ok";
+        fb.innerHTML = esMovil
+            ? "Abriendo tu correo con el mensaje preparado ✉️ Solo te falta pulsar <strong>Enviar</strong>."
+            : "Se ha abierto Gmail con el mensaje preparado ✉️ Solo te falta pulsar <strong>Enviar</strong>.";
+        if (!esMovil) {
+            const a = document.createElement("a");
+            a.href = mailtoLink(subject, body);
+            a.textContent = "¿No usas Gmail? Ábrelo con tu programa de correo";
+            a.className = "d-block mt-1";
+            fb.appendChild(a);
+        }
     });
 })();
