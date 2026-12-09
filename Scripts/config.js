@@ -11,7 +11,7 @@ const NONINA = {
     telefonoVisible: "+34 613 04 56 30",
     email: "charanganonina@gmail.com",
     instagram: "https://www.instagram.com/charanga_nonina/",
-    tiktok: "https://tiktok.com/@charanganonina",
+    tiktok: "https://tiktok.com/@charanga_nonina",
     zona: "Desde Málaga a toda España",
 
     // --- TIPOS DE EVENTO ---------------------------------
