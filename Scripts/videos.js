@@ -23,6 +23,8 @@ document.querySelectorAll(".video-thumb[data-yt]").forEach(btn => {
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.allowFullscreen = true;
         iframe.className = "video-frame";
+        const car = btn.closest(".carousel");
+        if (car) car.dataset.stopped = "1"; // con un vídeo en marcha, el carrusel se queda quieto
         btn.replaceWith(iframe);
     }
     const openOnYoutube = () => window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener");
