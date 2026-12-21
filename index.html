@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://www.charanganonina.es/">
     <meta name="geo.region" content="ES-MA">
     <meta name="geo.placename" content="Málaga">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0b0b0f">
 
     <!-- Compartir en WhatsApp / redes -->
     <meta property="og:type" content="website">
@@ -133,243 +133,205 @@
     }
     </script>
 
-    <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://i.ytimg.com">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- CSS Personalizado -->
+    <!-- Fuentes y librerías alojadas en la propia web (no se envían datos a Google ni a otros servidores) -->
+    <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="CSS/style.css">
 </head>
-<body class="text-light">
+<body>
 
-    <!-- Fondo con parallax + partículas -->
-    <div class="bg-layer" aria-hidden="true"></div>
-    <canvas id="notes-canvas" aria-hidden="true"></canvas>
-    <div class="cursor-glow" aria-hidden="true"></div>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <!-- Barra de progreso de scroll -->
-    <div class="scroll-progress" aria-hidden="true"></div>
-
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Menú principal">
-        <div class="container">
-            <a class="navbar-brand neon-blue" href="#inicio">NO NI NÁ</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
-                <span class="navbar-toggler-icon"></span>
+    <!-- ===== CABECERA ===== -->
+    <nav class="nav" aria-label="Menú principal">
+        <div class="wrap nav-inner">
+            <a class="nav-brand" href="#inicio" aria-label="No Ni Ná, ir al inicio">
+                <img src="Images/LogoNoNiNa.jpg" alt="" width="40" height="40">
+                <span>No Ni Ná</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#premios">Premios</a></li>
+                <li><a href="#videos">Vídeos</a></li>
+                <li><a href="#conocenos">Conócenos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li class="nav-cta-item"><a class="btn btn-sm btn-outline" href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#premios">🏆 Premios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#conocenos">Conócenos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#repertorio">Repertorio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-                    <li class="nav-item"><a class="nav-link btn-neon-pink ms-lg-3" href="#contacto">Contacto</a></li>
-                </ul>
-            </div>
         </div>
     </nav>
 
-    <main>
-    <!-- HERO -->
+    <main id="contenido">
+
+    <!-- ===== HERO ===== -->
     <header id="inicio" class="hero">
-        <div class="container position-relative">
-            <img src="Images/LogoNoNiNa.jpg" alt="Logo de la Charanga No Ni Ná" class="hero-logo" width="130" height="130">
-            <h1 class="display-1 fw-bold text-uppercase hero-title">
-                <span class="word">Charanga</span>
-                <span class="neon-pink flicker word">No Ni Ná</span>
-            </h1>
-            <p class="lead mb-3 hero-sub">La charanga de <strong>Málaga</strong> con la que lo gozarás y disfrutarás: <span class="marker">No Ni Ná</span>.</p>
-
-            <a href="#premios" class="hero-awards mb-4" aria-label="Ver premios de la charanga">
-                <span class="award-pill">🥇 Mejor Charanga 2025</span>
-                <span class="award-pill blue">🥁 Mejor Percusión 2025</span>
-                <span class="award-pill">🏆 1er Premio Padul 2026</span>
-            </a>
-
-            <div class="equalizer mb-4" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <div class="wrap hero-grid">
+            <div class="hero-text">
+                <p class="eyebrow hero-eyebrow">Charanga de Málaga · Desde 2017</p>
+                <h1 class="hero-title">
+                    <span class="hero-line small"><span class="word">Charanga</span></span>
+                    <span class="hero-line"><span class="word">No&nbsp;Ni&nbsp;Ná</span></span>
+                </h1>
+                <p class="hero-sub">Música en directo para bodas, ferias, romerías y fiestas de pueblo. Tú pones el sitio, nosotros ponemos el jaleo.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" data-open-chat="contratar">Pide presupuesto</button>
+                    <a class="link-arrow" href="#videos">Míranos en directo <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
-
-            <div class="d-flex flex-wrap gap-3 justify-content-center hero-ctas">
-                <button id="cta-btn" class="btn btn-lg btn-neon-blue magnetic">🎺 ¡Reserva tu fecha!</button>
-                <button class="btn btn-lg btn-neon-pink magnetic" data-open-chat="contratar">💬 Pide presupuesto por WhatsApp</button>
+            <div class="hero-visual">
+                <img class="hero-logo" src="Images/LogoNoNiNa.jpg" alt="Logo de la Charanga No Ni Ná: un canguro" width="447" height="447">
+                <a class="sticker" href="#premios" aria-label="Mejor Charanga de España 2025, ver premios">
+                    <svg viewBox="0 0 200 200" aria-hidden="true">
+                        <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+                        <text><textPath href="#circ">MEJOR CHARANGA 2025 · POZA DE LA SAL · </textPath></text>
+                    </svg>
+                    <span class="sticker-icon" aria-hidden="true">🏆</span>
+                </a>
             </div>
         </div>
-        <a href="#premios" class="scroll-down" aria-label="Bajar"><span></span></a>
     </header>
 
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
+    <!-- ===== MARQUESINA ===== -->
+    <div class="marquee-wrap" aria-hidden="true"><div class="marquee">
         <div class="marquee-track">
-            <span>Mejor Charanga 2025 🏆 Bodas ✦ Ferias ✦ Romerías ✦ Fiestas de pueblo ✦ Despedidas ✦ Cabalgatas ✦ Cumpleaños ✦ Eventos de empresa ✦ </span>
-            <span>Mejor Charanga 2025 🏆 Bodas ✦ Ferias ✦ Romerías ✦ Fiestas de pueblo ✦ Despedidas ✦ Cabalgatas ✦ Cumpleaños ✦ Eventos de empresa ✦ </span>
+            <span>Bodas ✺ Ferias ✺ Romerías ✺ Fiestas de pueblo ✺ Despedidas ✺ Cabalgatas ✺ Cumpleaños ✺ Eventos de empresa ✺&nbsp;</span>
+            <span>Bodas ✺ Ferias ✺ Romerías ✺ Fiestas de pueblo ✺ Despedidas ✺ Cabalgatas ✺ Cumpleaños ✺ Eventos de empresa ✺&nbsp;</span>
         </div>
-    </div>
+    </div></div>
 
-    <!-- VALORES -->
-    <section class="section pt-5 pb-4" aria-label="La charanga en cifras">
-        <div class="container">
-            <div class="row g-4 text-center">
-                <div class="col-6 col-md-3 reveal"><div class="stat"><div class="stat-num neon-pink">12</div><div class="stat-label">Premios en concursos</div></div></div>
-                <div class="col-6 col-md-3 reveal"><div class="stat"><div class="stat-num neon-blue">100%</div><div class="stat-label">Música en directo</div></div></div>
-                <div class="col-6 col-md-3 reveal"><div class="stat"><div class="stat-num neon-pink">0</div><div class="stat-label">Momentos aburridos</div></div></div>
-                <div class="col-6 col-md-3 reveal"><div class="stat"><div class="stat-num neon-blue">24h</div><div class="stat-label">Respuesta a tu presupuesto</div></div></div>
-            </div>
+    <!-- ===== CIFRAS ===== -->
+    <section class="stats" aria-label="La charanga en cifras">
+        <div class="wrap stats-grid">
+            <div class="stat reveal"><span class="stat-num" data-count="12">12</span><span class="stat-label">Premios en concursos nacionales</span></div>
+            <div class="stat reveal"><span class="stat-num" data-count="14">14</span><span class="stat-label">Músicos en directo</span></div>
+            <div class="stat reveal"><span class="stat-num" data-count="2017">2017</span><span class="stat-label">Tocando desde un instituto de Málaga</span></div>
+            <div class="stat reveal"><span class="stat-num">24<small>h</small></span><span class="stat-label">Para responderte con precio</span></div>
         </div>
     </section>
 
-    <!-- PREMIOS Y VÍDEOS -->
+    <!-- ===== PREMIOS ===== -->
     <section id="premios" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Premios y <span class="neon-pink">logros</span></h2>
-            <p class="section-sub reveal">No lo decimos nosotros: lo dicen los jurados. De Málaga a Burgos, Asturias, Granada o Alcalá de Henares, representando a Andalucía.</p>
-
-            <div class="row g-4 mb-5">
-                <div class="col-sm-6 col-lg-3 reveal">
-                    <article class="award-card tilt">
-                        <div class="award-medal">🥇</div>
-                        <span class="award-year">2025</span>
-                        <h3>Mejor Charanga</h3>
-                        <p>XI Festival Nacional de Charangas · Poza de la Sal (Burgos)</p>
-                    </article>
-                </div>
-                <div class="col-sm-6 col-lg-3 reveal">
-                    <article class="award-card tilt blue">
-                        <div class="award-medal">🥁</div>
-                        <span class="award-year">2025</span>
-                        <h3>Mejor Percusión</h3>
-                        <p>XI Festival Nacional de Charangas · Poza de la Sal (Burgos)</p>
-                    </article>
-                </div>
-                <div class="col-sm-6 col-lg-3 reveal">
-                    <article class="award-card tilt">
-                        <div class="award-medal">🏆</div>
-                        <span class="award-year">2026</span>
-                        <h3>Primer Premio</h3>
-                        <p>VI Festival de Charangas Villa de Padul (Granada)</p>
-                    </article>
-                </div>
-                <div class="col-sm-6 col-lg-3 reveal">
-                    <article class="award-card tilt blue">
-                        <div class="award-medal">⭐</div>
-                        <span class="award-year">2026</span>
-                        <h3>Charanga invitada</h3>
-                        <p>Exhibición como campeones en el XII Festival Nacional de Poza de la Sal</p>
-                    </article>
-                </div>
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="kicker">01 — Palmarés</span>
+                <h2>No lo decimos nosotros. <span class="accent">Lo dicen los jurados.</span></h2>
+                <p>De Málaga a Burgos, Asturias, Granada o Alcalá de Henares, representando a Andalucía.</p>
             </div>
 
-            <div class="more-awards reveal">
-                <h3 class="more-awards-title">Y en la vitrina también…</h3>
-                <ul class="more-awards-list">
-                    <li><span class="ma-icon">🥇</span><span><strong>Primer Premio · 2024</strong><small>III Edición del Vikiconcurso de Charangas de Alcalá de Henares (Madrid)</small></span></li>
-                    <li><span class="ma-icon">📣</span><span><strong>Mejor Megáfono · 2024</strong><small>III Edición del Vikiconcurso de Charangas de Alcalá de Henares (Madrid)</small></span></li>
-                    <li><span class="ma-icon">🎷</span><span><strong>Mejor Viento Madera · 2024</strong><small>III Edición del Vikiconcurso de Charangas de Alcalá de Henares (Madrid)</small></span></li>
-                    <li><span class="ma-icon">🥉</span><span><strong>Tercer Premio · 2024</strong><small>IX Concurso Nacional de Charangas de Sotrondio (Asturias)</small></span></li>
-                    <li><span class="ma-icon">🥁</span><span><strong>Mejor Percusión · 2024</strong><small>IX Concurso Nacional de Charangas de Sotrondio (Asturias)</small></span></li>
-                    <li><span class="ma-icon">🎼</span><span><strong>Premio a la Obra Obligada</strong><small>Festival de Charangas Villa de Padul (Granada)</small></span></li>
-                    <li><span class="ma-icon">🥇</span><span><strong>Primer Premio · 2022</strong><small>Concurso You Rock Málaga</small></span></li>
-                    <li><span class="ma-icon">🥉</span><span><strong>Tercer Premio</strong><small>II Festival Nacional de Charangas Villa de Padul (Granada)</small></span></li>
-                    <li><span class="ma-icon">🥇</span><span><strong>Primer Premio · 2021</strong><small>Concurso You Rock Málaga</small></span></li>
-                </ul>
+            <div class="highlights">
+                <article class="highlight reveal">
+                    <span class="highlight-year">2025</span>
+                    <h3>Mejor Charanga</h3>
+                    <p>XI Festival Nacional de Charangas · Poza de la Sal (Burgos)</p>
+                    <span class="highlight-note">Primera charanga andaluza en ganarlo</span>
+                </article>
+                <article class="highlight reveal">
+                    <span class="highlight-year">2025</span>
+                    <h3>Mejor Percusión</h3>
+                    <p>XI Festival Nacional de Charangas · Poza de la Sal (Burgos)</p>
+                </article>
+                <article class="highlight reveal">
+                    <span class="highlight-year">2026</span>
+                    <h3>Primer Premio</h3>
+                    <p>VI Festival de Charangas Villa de Padul (Granada)</p>
+                </article>
             </div>
 
-            <h3 class="videos-title reveal">🎬 Míralo tú mismo</h3>
+            <h3 class="list-title reveal">Y en la vitrina también…</h3>
+            <ul class="palmares reveal">
+                <li><span class="p-year">2026</span><span class="p-name">Charanga invitada</span><span class="p-place">XII Festival Nacional · Poza de la Sal</span></li>
+                <li><span class="p-year">2024</span><span class="p-name">Primer Premio</span><span class="p-place">III Vikiconcurso de Charangas · Alcalá de Henares</span></li>
+                <li><span class="p-year">2024</span><span class="p-name">Mejor Megáfono</span><span class="p-place">III Vikiconcurso de Charangas · Alcalá de Henares</span></li>
+                <li><span class="p-year">2024</span><span class="p-name">Mejor Viento Madera</span><span class="p-place">III Vikiconcurso de Charangas · Alcalá de Henares</span></li>
+                <li><span class="p-year">2024</span><span class="p-name">Tercer Premio</span><span class="p-place">IX Concurso Nacional de Charangas · Sotrondio (Asturias)</span></li>
+                <li><span class="p-year">2024</span><span class="p-name">Mejor Percusión</span><span class="p-place">IX Concurso Nacional de Charangas · Sotrondio (Asturias)</span></li>
+                <li><span class="p-year">2022</span><span class="p-name">Primer Premio</span><span class="p-place">Concurso You Rock · Málaga</span></li>
+                <li><span class="p-year">2021</span><span class="p-name">Primer Premio</span><span class="p-place">Concurso You Rock · Málaga</span></li>
+                <li><span class="p-year">—</span><span class="p-name">Premio a la Obra Obligada</span><span class="p-place">Festival de Charangas Villa de Padul (Granada)</span></li>
+                <li><span class="p-year">—</span><span class="p-name">Tercer Premio</span><span class="p-place">II Festival Nacional de Charangas Villa de Padul (Granada)</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== VÍDEOS ===== -->
+    <section id="videos" class="section">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="kicker">02 — En directo</span>
+                <h2>Míralo <span class="accent">tú mismo</span></h2>
+                <p>Así suena lo que llevaríamos a tu fiesta.</p>
+            </div>
             <div class="video-grid">
-                <!-- Cada vídeo carga YouTube solo al pulsarlo (la web va más rápida). -->
+                <!-- Cada vídeo carga YouTube solo al pulsarlo (la web va más rápida y no hay cookies hasta entonces). -->
                 <article class="video-card featured reveal">
                     <button class="video-thumb" data-yt="nmmuQYZG8ug" aria-label="Reproducir: Primer Premio en el VI Festival de Charangas Villa de Padul 2026">
-                        <img src="https://i.ytimg.com/vi/nmmuQYZG8ug/hqdefault.jpg" alt="Charanga No Ni Ná ganando el Festival de Charangas de Padul 2026" loading="lazy" decoding="async" width="480" height="360">
+                        <img src="Images/videos/nmmuQYZG8ug.jpg" alt="Charanga No Ni Ná ganando el Festival de Charangas de Padul 2026" loading="lazy" decoding="async" width="480" height="360">
                         <span class="play" aria-hidden="true"></span>
                     </button>
                     <div class="video-info">
-                        <span class="video-badge-inline">🏆 Ganadores 2026</span>
-                        <h4>Primer Premio · VI Festival de Charangas Villa de Padul</h4>
-                        <span>Padul (Granada) · 2026</span>
-                        <p>La actuación con la que nos llevamos el primer premio: música, espectáculo y cientos de personas dándolo todo. Así suena lo que llevaríamos a tu fiesta.</p>
+                        <span class="tag">Ganadores 2026</span>
+                        <h3>Primer Premio · Villa de Padul</h3>
+                        <p>Padul (Granada) · 2026</p>
                     </div>
                 </article>
-
                 <article class="video-card reveal">
                     <button class="video-thumb" data-yt="JcM3lum2Rrs" aria-label="Reproducir: Mejor Charanga 2025, actuación de concurso en Poza de la Sal">
-                        <img src="https://i.ytimg.com/vi/JcM3lum2Rrs/hqdefault.jpg" alt="Actuación de concurso de la Charanga No Ni Ná en Poza de la Sal 2025" loading="lazy" decoding="async" width="480" height="360">
-                        <span class="video-badge">🥇 Mejor Charanga 2025</span>
+                        <img src="Images/videos/JcM3lum2Rrs.jpg" alt="Actuación de concurso de la Charanga No Ni Ná en Poza de la Sal 2025" loading="lazy" decoding="async" width="480" height="360">
                         <span class="play" aria-hidden="true"></span>
                     </button>
-                    <div class="video-info">
-                        <h4>Actuación de concurso · Festival Nacional</h4>
-                        <span>Poza de la Sal (Burgos) · 2025</span>
-                    </div>
+                    <div class="video-info"><h3>Actuación de concurso</h3><p>Poza de la Sal · 2025 · Mejor Charanga</p></div>
                 </article>
-
                 <article class="video-card reveal">
                     <button class="video-thumb" data-yt="LUXzf7J8Kbc" aria-label="Reproducir: Mejor Charanga 2025, pasacalles en Poza de la Sal">
-                        <img src="https://i.ytimg.com/vi/LUXzf7J8Kbc/hqdefault.jpg" alt="Pasacalles de la Charanga No Ni Ná en Poza de la Sal 2025" loading="lazy" decoding="async" width="480" height="360">
-                        <span class="video-badge">🥇 Mejor Charanga 2025</span>
+                        <img src="Images/videos/LUXzf7J8Kbc.jpg" alt="Pasacalles de la Charanga No Ni Ná en Poza de la Sal 2025" loading="lazy" decoding="async" width="480" height="360">
                         <span class="play" aria-hidden="true"></span>
                     </button>
-                    <div class="video-info">
-                        <h4>Pasacalles · Festival Nacional</h4>
-                        <span>Poza de la Sal (Burgos) · 2025</span>
-                    </div>
+                    <div class="video-info"><h3>Pasacalles</h3><p>Poza de la Sal · 2025 · Mejor Charanga</p></div>
                 </article>
-
                 <article class="video-card reveal">
                     <button class="video-thumb" data-yt="tbNfGFzfBds" aria-label="Reproducir: concierto en Poza de la Sal 2026">
-                        <img src="https://i.ytimg.com/vi/tbNfGFzfBds/hqdefault.jpg" alt="Concierto de la Charanga No Ni Ná en Poza de la Sal 2026" loading="lazy" decoding="async" width="480" height="360">
-                        <span class="video-badge blue">⭐ Invitados 2026</span>
+                        <img src="Images/videos/tbNfGFzfBds.jpg" alt="Concierto de la Charanga No Ni Ná en Poza de la Sal 2026" loading="lazy" decoding="async" width="480" height="360">
                         <span class="play" aria-hidden="true"></span>
                     </button>
-                    <div class="video-info">
-                        <h4>Concierto de exhibición</h4>
-                        <span>Poza de la Sal (Burgos) · 2026</span>
-                    </div>
+                    <div class="video-info"><h3>Concierto de exhibición</h3><p>Poza de la Sal · 2026 · Invitados</p></div>
                 </article>
-
                 <article class="video-card reveal">
                     <button class="video-thumb" data-yt="CyRb0Mn2dug" aria-label="Reproducir: pasacalles por Poza de la Sal 2026">
-                        <img src="https://i.ytimg.com/vi/CyRb0Mn2dug/hqdefault.jpg" alt="Pasacalles de la Charanga No Ni Ná por Poza de la Sal 2026" loading="lazy" decoding="async" width="480" height="360">
-                        <span class="video-badge blue">⭐ Invitados 2026</span>
+                        <img src="Images/videos/CyRb0Mn2dug.jpg" alt="Pasacalles de la Charanga No Ni Ná por Poza de la Sal 2026" loading="lazy" decoding="async" width="480" height="360">
                         <span class="play" aria-hidden="true"></span>
                     </button>
-                    <div class="video-info">
-                        <h4>Pasacalles de exhibición</h4>
-                        <span>Poza de la Sal (Burgos) · 2026</span>
-                    </div>
+                    <div class="video-info"><h3>Pasacalles de exhibición</h3><p>Poza de la Sal · 2026 · Invitados</p></div>
                 </article>
             </div>
-
-            <div class="text-center mt-5 reveal">
-                <button class="btn btn-lg btn-neon-pink magnetic" data-open-chat="contratar">🎺 Quiero a los campeones en mi fiesta</button>
-            </div>
+            <p class="fine-print reveal">Los vídeos se reproducen desde YouTube: al pulsar uno, YouTube puede usar cookies. <a href="cookies.html">Más información</a>.</p>
         </div>
     </section>
 
-    <!-- CONÓCENOS + FOTOS -->
+    <!-- ===== CONÓCENOS ===== -->
     <section id="conocenos" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Conóce<span class="neon-blue">nos</span></h2>
-            <p class="section-sub reveal">Somos la <strong>No Ni Ná</strong>, una charanga de Málaga con un único objetivo: que nadie se quede sin bailar.</p>
-            <div class="about-story reveal">
-                <p>Todo empezó en <strong>2017</strong> en el <strong>Instituto Miraflores de los Ángeles</strong> de Málaga: un grupo de chavales de 14 años montó una banda para tocar en los actos del instituto… y ya no paró. Hoy somos <strong>14 músicos de entre 18 y 28 años</strong> que ensayan, compiten y, sobre todo, disfrutan cada bolo como si fuera el último.</p>
-                <p>Ese camino nos ha llevado de los concursos de Málaga a festivales de toda España, hasta ser en 2025 la <strong>primera charanga andaluza en ganar el Festival Nacional de Charangas de Poza de la Sal</strong>.</p>
+        <div class="wrap about-grid">
+            <div class="about-text">
+                <div class="section-head reveal">
+                    <span class="kicker">03 — Conócenos</span>
+                    <h2>Que nadie se quede <span class="accent">sin bailar</span></h2>
+                </div>
+                <div class="prose reveal">
+                    <p>Todo empezó en <strong>2017</strong> en el <strong>IES Miraflores de los Ángeles</strong> de Málaga: un grupo de chavales de 14 años montó una banda para tocar en los actos del instituto… y ya no paró.</p>
+                    <p>Hoy somos <strong>14 músicos de entre 18 y 28 años</strong> que ensayan, compiten y, sobre todo, disfrutan cada bolo como si fuera el último. En 2025 nos convertimos en la <strong>primera charanga andaluza en ganar el Festival Nacional de Charangas de Poza de la Sal</strong>.</p>
+                    <p>Somos de Málaga y tocamos por toda España: cuéntanos dónde es tu fiesta y te damos precio con el desplazamiento incluido.</p>
+                </div>
             </div>
-            <div class="about-points reveal">
-                <div class="about-point"><span>🎺</span><strong>Desde 2017</strong><small>Nacidos en un instituto de Málaga</small></div>
-                <div class="about-point"><span>👥</span><strong>14 músicos</strong><small>De entre 18 y 28 años</small></div>
-                <div class="about-point"><span>🏆</span><strong>12 premios</strong><small>Mejor Charanga de España 2025 en Poza de la Sal</small></div>
-                <div class="about-point"><span>🗺️</span><strong>Toda España</strong><small>Málaga, Granada, Madrid, Asturias, Burgos…</small></div>
+            <div class="about-side">
+                <a class="press reveal" href="https://www.elespanol.com/malaga/cultura/20250522/mejor-charanga-espana-malaga-ojala-valorara-trabajo-andalucia/1003743764360_0.html" target="_blank" rel="noopener">
+                    <span class="press-label">Salimos en prensa</span>
+                    <blockquote>“La mejor charanga de España es de Málaga”</blockquote>
+                    <span class="press-src">El Español · Mayo de 2025 · <u>Leer la entrevista</u> →</span>
+                </a>
             </div>
-            <a class="press-card reveal" href="https://www.elespanol.com/malaga/cultura/20250522/mejor-charanga-espana-malaga-ojala-valorara-trabajo-andalucia/1003743764360_0.html" target="_blank" rel="noopener">
-                <span class="press-label">📰 Salimos en prensa</span>
-                <strong>"La mejor charanga de España es de Málaga"</strong>
-                <small>El Español · Mayo de 2025 · Leer la entrevista →</small>
-            </a>
+        </div>
+        <div class="wrap">
             <!-- Las fotos se cargan desde Scripts/config.js (lista "fotos") -->
             <div class="gallery" id="gallery" hidden></div>
         </div>
@@ -384,197 +346,172 @@
         <p class="lb-caption"></p>
     </div>
 
-    <!-- SERVICIOS -->
+    <!-- ===== SERVICIOS ===== -->
     <section id="servicios" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">¿Dónde <span class="neon-pink">sonamos</span>?</h2>
-            <p class="section-sub reveal">Llevamos la fiesta allá donde haga falta. Tú pones el sitio, nosotros el jaleo.</p>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4 reveal"><article class="card-neon tilt"><div class="card-icon">💍</div><h3>Charanga para bodas</h3><p>Salida de la iglesia, entrada al banquete o el fin de fiesta. Que nadie se quede sentado.</p></article></div>
-                <div class="col-md-6 col-lg-4 reveal"><article class="card-neon tilt"><div class="card-icon">🎡</div><h3>Ferias y romerías</h3><p>Casetas, carretas y caminos. Pasodobles, clásicos y lo que pida el cuerpo.</p></article></div>
-                <div class="col-md-6 col-lg-4 reveal"><article class="card-neon tilt"><div class="card-icon">🏘️</div><h3>Fiestas de pueblo</h3><p>Patronales, verbenas y pasacalles para que el pueblo entero salga a la calle.</p></article></div>
-                <div class="col-md-6 col-lg-4 reveal"><article class="card-neon tilt"><div class="card-icon">🥳</div><h3>Despedidas y cumpleaños</h3><p>Sorpresa asegurada. Aparecemos, liamos la fiesta y la historia se cuenta sola.</p></article></div>
-                <div class="col-md-6 col-lg-4 reveal"><article class="card-neon tilt"><div class="card-icon">👑</div><h3>Pasacalles y cabalgatas</h3><p>Reyes, carnaval o desfiles: ritmo en movimiento de principio a fin.</p></article></div>
-                <div class="col-md-6 col-lg-4 reveal"><article class="card-neon tilt"><div class="card-icon">🏢</div><h3>Eventos de empresa</h3><p>Inauguraciones, cenas y team buildings con un toque que nadie olvida.</p></article></div>
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="kicker">04 — Servicios</span>
+                <h2>¿Dónde <span class="accent">sonamos</span>?</h2>
+                <p>Allá donde haga falta una fiesta.</p>
             </div>
+            <ul class="services">
+                <li class="service reveal"><span class="s-num">01</span><h3>Bodas</h3><p>Salida de la iglesia, entrada al banquete o el fin de fiesta. Que nadie se quede sentado.</p></li>
+                <li class="service reveal"><span class="s-num">02</span><h3>Ferias y romerías</h3><p>Casetas, carretas y caminos. Pasodobles, clásicos y lo que pida el cuerpo.</p></li>
+                <li class="service reveal"><span class="s-num">03</span><h3>Fiestas de pueblo</h3><p>Patronales, verbenas y pasacalles para que el pueblo entero salga a la calle.</p></li>
+                <li class="service reveal"><span class="s-num">04</span><h3>Despedidas y cumples</h3><p>Sorpresa asegurada: aparecemos, liamos la fiesta y la historia se cuenta sola.</p></li>
+                <li class="service reveal"><span class="s-num">05</span><h3>Pasacalles y cabalgatas</h3><p>Reyes, carnaval o desfiles: ritmo en movimiento de principio a fin.</p></li>
+                <li class="service reveal"><span class="s-num">06</span><h3>Eventos de empresa</h3><p>Inauguraciones, cenas y team buildings con un toque que nadie olvida.</p></li>
+            </ul>
         </div>
     </section>
 
-    <!-- CÓMO FUNCIONA -->
-    <section class="section" aria-labelledby="como-reservar">
-        <div class="container">
-            <h2 id="como-reservar" class="section-title reveal">Reservar es <span class="neon-blue">facilísimo</span></h2>
-            <div class="steps">
-                <div class="step reveal"><div class="step-num">1</div><h3 class="h4">Escríbenos</h3><p>Por WhatsApp, el formulario o nuestro chatbot.</p></div>
-                <div class="step reveal"><div class="step-num">2</div><h3 class="h4">Presupuesto</h3><p>Te damos precio cerrado sin compromiso.</p></div>
-                <div class="step reveal"><div class="step-num">3</div><h3 class="h4">Reserva</h3><p>Confirmamos la fecha y la guardamos para ti.</p></div>
-                <div class="step reveal"><div class="step-num">4</div><h3 class="h4">¡A gozar!</h3><p>Llegamos, tocamos y la fiesta explota.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- REPERTORIO -->
+    <!-- ===== REPERTORIO ===== -->
     <section id="repertorio" class="section">
-        <div class="container text-center">
-            <h2 class="section-title reveal">Nuestros <span class="neon-pink">Gozos</span></h2>
-            <p class="section-sub reveal">Un poco de todo para que baile desde el abuelo hasta el más peque.</p>
-            <div class="chips reveal">
-                <span class="chip">Pasodobles</span><span class="chip">Clásicos de feria</span><span class="chip">Pop español</span>
-                <span class="chip">Reguetón</span><span class="chip">Éxitos del verano</span><span class="chip">Rumba</span>
-                <span class="chip">Himnos de fútbol</span><span class="chip">Canciones de los 80 y 90</span><span class="chip">Sevillanas</span>
-                <span class="chip">Temas a petición</span><span class="chip">Pasacalles</span><span class="chip">Canciones de boda</span>
-                <span class="chip">Rock</span><span class="chip">Tecno</span>
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="kicker">05 — Repertorio</span>
+                <h2>Nuestros <span class="accent">gozos</span></h2>
+                <p>Un poco de todo para que baile desde el abuelo hasta el más peque.</p>
             </div>
-            <p class="artists-title reveal">Y suenan temas de…</p>
-            <div class="artists reveal">
-                <span class="artist">Estopa</span><span class="artist">Melendi</span><span class="artist">El Canto del Loco</span>
-                <span class="artist">Extremoduro</span><span class="artist">Robe</span>
-            </div>
-            <p class="mt-4 small text-secondary reveal">¿Tienes una canción especial? Pregúntanos y la preparamos.</p>
+            <p class="styles reveal">
+                <span>Pasodobles</span> <span>Clásicos de feria</span> <span>Pop español</span> <span>Reguetón</span> <span>Éxitos del verano</span> <span>Rumba</span> <span>Himnos de fútbol</span> <span>Los 80 y 90</span> <span>Sevillanas</span> <span>Rock</span> <span>Tecno</span> <span>Canciones de boda</span>
+            </p>
+            <p class="artists reveal">Y suenan temas de <strong>Estopa</strong>, <strong>Melendi</strong>, <strong>El Canto del Loco</strong>, <strong>Extremoduro</strong> o <strong>Robe</strong>. ¿Tienes una canción especial? Pregúntanos y la preparamos.</p>
         </div>
     </section>
 
-    <!-- ZONA (texto para Google y para el cliente) -->
-    <section id="zona" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">De <span class="neon-blue">Málaga</span> a toda España</h2>
-            <div class="zone-text reveal">
-                <p>Somos una <strong>charanga de Málaga</strong> y ya hemos tocado en <strong>gran parte de la geografía española</strong>. Si buscas <strong>contratar una charanga</strong> para una boda, una feria, una despedida o la fiesta de tu pueblo, somos la que se llevó el premio a <strong>Mejor Charanga 2025</strong> en el Festival Nacional de Charangas de Poza de la Sal.</p>
-                <p>Nos desplazamos por toda la geografía. Cuéntanos dónde es tu fiesta y te damos presupuesto con el desplazamiento incluido.</p>
+    <!-- ===== LLAMADA A LA ACCIÓN (la única banda de reserva) ===== -->
+    <section class="cta-band" aria-labelledby="cta-title">
+        <div class="wrap cta-inner">
+            <h2 id="cta-title" class="reveal">¿Tienes fiesta?</h2>
+            <div class="cta-side reveal">
+                <p>Dinos fecha y sitio, y te pasamos precio cerrado en menos de 24 horas. Sin compromiso.</p>
+                <button class="btn btn-dark" data-open-chat="contratar">Pide presupuesto</button>
             </div>
         </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- ===== FAQ ===== -->
     <section id="faq" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Preguntas <span class="neon-pink">frecuentes</span></h2>
+        <div class="wrap faq-grid">
+            <div class="section-head reveal">
+                <span class="kicker">06 — Dudas</span>
+                <h2>Preguntas <span class="accent">frecuentes</span></h2>
+                <p>¿No encuentras la tuya? <button class="link-inline" data-open-chat>Pregúntale a NoNiBot</button>.</p>
+            </div>
             <div class="faq-list reveal" id="faq-list"><!-- Se rellena desde chatbot.js --></div>
-            <p class="text-center mt-4">¿No encuentras tu duda? <button class="btn btn-link neon-blue p-0 align-baseline" data-open-chat>Escríbenos y te respondemos por WhatsApp</button></p>
         </div>
     </section>
 
-    <!-- CONTACTO -->
+    <!-- ===== CONTACTO ===== -->
     <section id="contacto" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">¡Hablemos de tu <span class="neon-blue">fiesta</span>!</h2>
-            <p class="section-sub reveal">Rellena el formulario y te llega directo a nuestro WhatsApp con todos los datos.</p>
-
-            <div class="row g-4">
-                <div class="col-lg-5 reveal">
-                    <div class="contact-cards">
-                        <a class="contact-card wa" id="contact-wa" target="_blank" rel="noopener">
-                            <span class="cc-icon">
-                                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.7-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
-                            </span>
-                            <span><strong>WhatsApp</strong><small>La forma más rápida</small></span>
-                        </a>
-                        <a class="contact-card" id="contact-tel">
-                            <span class="cc-icon">📞</span>
-                            <span><strong>Teléfono</strong><small id="tel-text"></small></span>
-                        </a>
-                        <a class="contact-card" id="contact-mail">
-                            <span class="cc-icon">✉️</span>
-                            <span><strong>Email</strong><small id="mail-text"></small></span>
-                        </a>
-                        <a class="contact-card" id="contact-ig" target="_blank" rel="noopener">
-                            <span class="cc-icon">📸</span>
-                            <span><strong>Instagram</strong><small>Fotos y vídeos de nuestras actuaciones</small></span>
-                        </a>
-                        <a class="contact-card" id="contact-tt" target="_blank" rel="noopener">
-                            <span class="cc-icon">🎵</span>
-                            <span><strong>TikTok</strong><small>Lo más loco de cada bolo</small></span>
-                        </a>
-                        <div class="contact-card static">
-                            <span class="cc-icon">📍</span>
-                            <span><strong>Zona</strong><small id="zona-text"></small></span>
-                        </div>
-                    </div>
-                    <div class="map-wrap mt-4">
-                        <iframe title="Mapa de Málaga, sede de la charanga" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            src="https://www.google.com/maps?q=M%C3%A1laga%2C%20Espa%C3%B1a&z=9&output=embed"></iframe>
-                    </div>
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="kicker">07 — Contacto</span>
+                <h2>Hablemos de tu <span class="accent">fiesta</span></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-side reveal">
+                    <ol class="steps">
+                        <li><strong>Escríbenos</strong><span>Por WhatsApp, el formulario o el chat.</span></li>
+                        <li><strong>Te damos precio</strong><span>Cerrado y sin compromiso.</span></li>
+                        <li><strong>Fecha reservada</strong><span>Y a disfrutar.</span></li>
+                    </ol>
+                    <ul class="contact-list">
+                        <li><a id="contact-wa" target="_blank" rel="noopener"><span>WhatsApp</span><strong id="wa-text"></strong></a></li>
+                        <li><a id="contact-tel"><span>Teléfono</span><strong id="tel-text"></strong></a></li>
+                        <li><a id="contact-mail"><span>Email</span><strong id="mail-text"></strong></a></li>
+                        <li><a id="contact-ig" target="_blank" rel="noopener"><span>Instagram</span><strong>@charanga_nonina</strong></a></li>
+                        <li><a id="contact-tt" target="_blank" rel="noopener"><span>TikTok</span><strong>@charanganonina</strong></a></li>
+                        <li><div><span>Zona</span><strong id="zona-text"></strong></div></li>
+                    </ul>
                 </div>
 
-                <div class="col-lg-7 reveal">
-                    <form id="contact-form" class="form-neon" novalidate>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label" for="f-nombre">Nombre *</label>
-                                <input class="form-control" id="f-nombre" autocomplete="name" required placeholder="¿Cómo te llamas?">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="f-tel">Teléfono *</label>
-                                <input class="form-control" id="f-tel" type="tel" autocomplete="tel" required placeholder="600 000 000">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="f-evento">Tipo de evento *</label>
-                                <select class="form-select" id="f-evento" required>
-                                    <option value="">Elige uno…</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="f-fecha">Fecha *</label>
-                                <input class="form-control" id="f-fecha" type="date" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="f-lugar">Localidad *</label>
-                                <input class="form-control" id="f-lugar" required placeholder="Ej: Marbella, Málaga…">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="f-horas">Duración aproximada</label>
-                                <select class="form-select" id="f-horas">
-                                    <option value="">No lo sé aún</option>
-                                    <option>1 hora</option><option>2 horas</option><option>3 horas</option><option>4 horas o más</option>
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label" for="f-msg">Cuéntanos más</label>
-                                <textarea class="form-control" id="f-msg" rows="4" placeholder="Número de invitados, hora, alguna canción especial…"></textarea>
-                            </div>
-                            <div class="col-12 form-check ms-1">
-                                <input class="form-check-input" type="checkbox" id="f-privacidad" required>
-                                <label class="form-check-label small" for="f-privacidad">Acepto que se usen mis datos solo para responder a esta solicitud.</label>
-                            </div>
-                            <div class="col-12 d-flex flex-wrap gap-3">
-                                <button type="submit" class="btn btn-lg btn-neon-pink magnetic flex-grow-1">📲 Enviar por WhatsApp</button>
-                                <button type="button" id="send-mail" class="btn btn-lg btn-neon-blue flex-grow-1">✉️ Enviar por email</button>
-                            </div>
-                            <div class="col-12"><div id="form-feedback" class="form-feedback" role="status"></div></div>
+                <form id="contact-form" class="form reveal" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="f-nombre">Nombre *</label>
+                            <input id="f-nombre" autocomplete="name" required placeholder="¿Cómo te llamas?">
                         </div>
-                    </form>
-                </div>
+                        <div class="field">
+                            <label for="f-tel">Teléfono *</label>
+                            <input id="f-tel" type="tel" autocomplete="tel" required placeholder="600 000 000">
+                        </div>
+                        <div class="field">
+                            <label for="f-evento">Tipo de evento *</label>
+                            <select id="f-evento" required><option value="">Elige uno…</option></select>
+                        </div>
+                        <div class="field">
+                            <label for="f-fecha">Fecha *</label>
+                            <input id="f-fecha" type="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="f-lugar">Localidad *</label>
+                            <input id="f-lugar" required placeholder="Ej: Marbella, Antequera…">
+                        </div>
+                        <div class="field">
+                            <label for="f-horas">Duración aproximada</label>
+                            <select id="f-horas">
+                                <option value="">No lo sé aún</option>
+                                <option>1 hora</option><option>2 horas</option><option>3 horas</option><option>4 horas o más</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label for="f-msg">Cuéntanos más</label>
+                            <textarea id="f-msg" rows="4" placeholder="Número de invitados, hora, alguna canción especial…"></textarea>
+                        </div>
+                        <div class="check full">
+                            <input type="checkbox" id="f-privacidad" required>
+                            <label for="f-privacidad">He leído la <a href="privacidad.html" target="_blank">política de privacidad</a> y acepto que usen mis datos para responder a mi solicitud. *</label>
+                        </div>
+                        <div class="form-actions full">
+                            <button type="submit" class="btn btn-primary">Enviar por WhatsApp</button>
+                            <button type="button" id="send-mail" class="btn btn-ghost">Enviar por email</button>
+                        </div>
+                        <div class="full"><div id="form-feedback" class="form-feedback" role="status"></div></div>
+                    </div>
+                    <p class="legal-box">
+                        <strong>Protección de datos.</strong> Responsable: Charanga No Ni Ná. Finalidad: responder a tu petición de presupuesto. Legitimación: tu consentimiento. Tus datos no se guardan en esta web: se envían directamente a la charanga por WhatsApp o email. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <span class="js-email">charanganonina@gmail.com</span>. <a href="privacidad.html">Más información</a>.
+                    </p>
+                </form>
             </div>
         </div>
     </section>
     </main>
 
-    <!-- FOOTER -->
+    <!-- ===== PIE ===== -->
     <footer class="footer">
-        <div class="container text-center">
-            <img src="Images/LogoNoNiNaLargo.jpg" alt="No Ni Ná" class="footer-logo mb-3" width="156" height="50" loading="lazy">
-            <p class="mb-1">Charanga No Ni Ná · De Málaga a toda España</p>
-            <p class="small text-secondary mb-0">© <span id="year"></span> No Ni Ná. Hecho con 🎺 y mucho arte.</p>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="Images/LogoNoNiNaLargo.jpg" alt="No Ni Ná" width="156" height="50" loading="lazy">
+                    <p>Charanga de Málaga. Mejor Charanga de España 2025.</p>
+                </div>
+                <nav aria-label="Secciones">
+                    <h2>Web</h2>
+                    <a href="#premios">Premios</a><a href="#videos">Vídeos</a><a href="#conocenos">Conócenos</a><a href="#servicios">Servicios</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a>
+                </nav>
+                <nav aria-label="Redes sociales">
+                    <h2>Síguenos</h2>
+                    <a id="footer-ig" target="_blank" rel="noopener">Instagram</a><a id="footer-tt" target="_blank" rel="noopener">TikTok</a><a id="footer-wa" target="_blank" rel="noopener">WhatsApp</a>
+                </nav>
+                <nav aria-label="Información legal">
+                    <h2>Legal</h2>
+                    <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a>
+                </nav>
+            </div>
+            <p class="footer-word" aria-hidden="true">No Ni Ná</p>
+            <p class="footer-copy">© <span id="year"></span> Charanga No Ni Ná · Hecho en Málaga con 🎺</p>
         </div>
     </footer>
 
-    <!-- Botón flotante WhatsApp -->
-    <a class="fab-wa" id="fab-wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.7-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
-    </a>
-
-    <!-- CHATBOT -->
-    <div class="chat-nudge" id="chat-nudge" role="status">
-        <button class="nudge-close" aria-label="Cerrar aviso">✕</button>
-        <button class="nudge-text">¿Tienes una fiesta? 🎉<br><strong>Te pasamos presupuesto por WhatsApp</strong></button>
-    </div>
-    <button class="chat-toggle" id="chat-toggle" aria-label="Abrir chat" aria-expanded="false">
-        <img src="Images/LogoNoNiNa.jpg" alt="" width="68" height="68">
-        <span class="chat-badge">1</span>
+    <!-- ===== CHATBOT ===== -->
+    <button class="chat-toggle" id="chat-toggle" aria-label="Abrir chat con NoNiBot" aria-expanded="false">
+        <img src="Images/LogoNoNiNa.jpg" alt="" width="60" height="60">
     </button>
     <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat de la No Ni Ná" aria-hidden="true">
         <div class="chat-header">
-            <img src="Images/LogoNoNiNa.jpg" alt="" width="42" height="42">
+            <img src="Images/LogoNoNiNa.jpg" alt="" width="40" height="40">
             <div>
                 <strong>NoNiBot</strong>
                 <small><span class="dot"></span> Te pasa directo con la charanga</small>
@@ -592,10 +529,8 @@
         </form>
     </div>
 
-    <!-- Scripts (defer: no bloquean la carga de la página) -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="vendor/gsap.min.js"></script>
+    <script defer src="vendor/ScrollTrigger.min.js"></script>
     <script defer src="Scripts/config.js"></script>
     <script defer src="Scripts/videos.js"></script>
     <script defer src="Scripts/galeria.js"></script>

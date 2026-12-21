@@ -69,7 +69,6 @@ const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "
 const Chat = (() => {
     const panel = document.getElementById("chat-panel");
     const toggle = document.getElementById("chat-toggle");
-    const nudge = document.getElementById("chat-nudge");
     const body = document.getElementById("chat-body");
     const quick = document.getElementById("chat-quick");
     const form = document.getElementById("chat-form");
@@ -247,7 +246,7 @@ const Chat = (() => {
             </div>`, 700);
         await botSay(`Pulsa el botón, dale a <strong>enviar</strong> en WhatsApp y te respondemos con disponibilidad y precio 🔥
             ${waButton(msg, "Enviar a la charanga")}
-            <small class="d-block mt-2 text-secondary">Sin compromiso · las fechas de temporada vuelan</small>`, 600);
+            <small style="display:block;margin-top:.5rem;opacity:.7">Sin compromiso. Al enviarlo, tus datos llegan a la charanga por WhatsApp. <a href="privacidad.html" target="_blank">Privacidad</a></small>`, 600);
         if (typeof window.fireConfetti === "function") window.fireConfetti(panel);
         setPlaceholder("Escribe tu pregunta…");
         setQuick([
@@ -289,14 +288,13 @@ const Chat = (() => {
 
     // ---------- Abrir / cerrar ----------
     async function open(mode) {
-        hideNudge();
         panel.classList.add("open");
         panel.setAttribute("aria-hidden", "false");
-        toggle.classList.add("seen", "hidden");
+        toggle.classList.add("hidden");
         toggle.setAttribute("aria-expanded", "true");
         if (!started) {
             started = true;
-            await botSay("¡Hola! Soy <strong>NoNiBot</strong> 🦘🎺 el nuevo componente de la charanga <strong>NO NI NA </strong> ", 450);
+            await botSay("¡Hola! Soy <strong>NoNiBot</strong> 🦘🎺 el nuevo componente de la charanga <strong>No Ni Ná</strong>", 450);
             if (mode === "contratar") return startLead();
             await botSay("¿Tienes una boda, feria, despedida o fiesta? Te pongo <strong>directo en WhatsApp con la charanga</strong> en menos de un minuto.", 600);
             mainMenu();
@@ -312,19 +310,7 @@ const Chat = (() => {
         toggle.setAttribute("aria-expanded", "false");
     }
 
-    // ---------- Globito de aviso para captar la atención ----------
     const isTouchDevice = window.matchMedia("(hover: none)").matches;
-    function hideNudge() { nudge && nudge.classList.remove("show"); }
-    function showNudge() {
-        if (!nudge || panel.classList.contains("open")) return;
-        try { if (sessionStorage.getItem("nonina-nudge")) return; sessionStorage.setItem("nonina-nudge", "1"); } catch (e) { /* sin storage: se muestra igual */ }
-        nudge.classList.add("show");
-    }
-    setTimeout(showNudge, 7000);
-    if (nudge) {
-        nudge.querySelector(".nudge-text").addEventListener("click", () => open("contratar"));
-        nudge.querySelector(".nudge-close").addEventListener("click", e => { e.stopPropagation(); hideNudge(); });
-    }
 
     // ---------- Eventos ----------
     toggle.addEventListener("click", () => open());
@@ -354,8 +340,8 @@ const Chat = (() => {
         const item = document.createElement("div");
         item.className = "faq-item";
         item.innerHTML = `
-            <button class="faq-q" aria-expanded="false"><span>${f.q}</span><span class="plus">+</span></button>
-            <div class="faq-a"><p>${f.a} <a class="faq-wa" target="_blank" rel="noopener" href="${waLink(`¡Hola No Ni Ná! 🎺 ${f.q}`)}">Pregúntanos por WhatsApp →</a></p></div>`;
+            <button class="faq-q" aria-expanded="false"><span>${f.q}</span><span class="plus" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>${f.a}</p></div>`;
         const btn = item.querySelector(".faq-q");
         const ans = item.querySelector(".faq-a");
         btn.addEventListener("click", () => {
