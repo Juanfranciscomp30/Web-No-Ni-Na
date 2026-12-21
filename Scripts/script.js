@@ -14,8 +14,6 @@ const animate = hasGsap && !reduceMotion;
     set("contact-wa", "href", waLink());
     set("wa-text", "textContent", NONINA.telefonoVisible);
     set("footer-wa", "href", waLink());
-    set("contact-tel", "href", `tel:+${NONINA.whatsapp}`);
-    set("tel-text", "textContent", NONINA.telefonoVisible);
     set("contact-mail", "href", esMovil ? mailtoLink() : gmailLink());
     if (!esMovil) { set("contact-mail", "target", "_blank"); set("contact-mail", "rel", "noopener"); }
     set("mail-text", "textContent", NONINA.email);
@@ -98,16 +96,6 @@ if (animate) {
         y: 30, opacity: 0, stagger: 0.04, duration: 0.5, ease: "power2.out",
         scrollTrigger: { trigger: ".styles", start: "top 85%", once: true }
     });
-    // La marquesina acelera un poco cuando haces scroll
-    const track = document.querySelector(".marquee-track");
-    if (track) {
-        ScrollTrigger.create({
-            onUpdate: self => {
-                const v = Math.min(Math.abs(self.getVelocity()) / 400, 4);
-                track.style.animationDuration = `${32 / (1 + v)}s`;
-            }
-        });
-    }
 }
 
 /* ---------- Contadores de las cifras ---------- */

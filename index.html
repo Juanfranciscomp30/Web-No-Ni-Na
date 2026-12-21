@@ -206,7 +206,7 @@
         <div class="wrap stats-grid">
             <div class="stat reveal"><span class="stat-num" data-count="12">12</span><span class="stat-label">Premios en concursos nacionales</span></div>
             <div class="stat reveal"><span class="stat-num" data-count="14">14</span><span class="stat-label">Músicos en directo</span></div>
-            <div class="stat reveal"><span class="stat-num" data-count="2017">2017</span><span class="stat-label">Tocando desde un instituto de Málaga</span></div>
+            <div class="stat reveal"><span class="stat-num">0</span><span class="stat-label">Momentos aburridos</span></div>
             <div class="stat reveal"><span class="stat-num">24<small>h</small></span><span class="stat-label">Para responderte con precio</span></div>
         </div>
     </section>
@@ -242,15 +242,15 @@
             <h3 class="list-title reveal">Y en la vitrina también…</h3>
             <ul class="palmares reveal">
                 <li><span class="p-year">2026</span><span class="p-name">Charanga invitada</span><span class="p-place">XII Festival Nacional · Poza de la Sal</span></li>
+                <li><span class="p-year">2026</span><span class="p-name">Premio a la Obra Obligada</span><span class="p-place">VI Festival de Charangas Villa de Padul (Granada)</span></li>
                 <li><span class="p-year">2024</span><span class="p-name">Primer Premio</span><span class="p-place">III Vikiconcurso de Charangas · Alcalá de Henares</span></li>
                 <li><span class="p-year">2024</span><span class="p-name">Mejor Megáfono</span><span class="p-place">III Vikiconcurso de Charangas · Alcalá de Henares</span></li>
                 <li><span class="p-year">2024</span><span class="p-name">Mejor Viento Madera</span><span class="p-place">III Vikiconcurso de Charangas · Alcalá de Henares</span></li>
                 <li><span class="p-year">2024</span><span class="p-name">Tercer Premio</span><span class="p-place">IX Concurso Nacional de Charangas · Sotrondio (Asturias)</span></li>
                 <li><span class="p-year">2024</span><span class="p-name">Mejor Percusión</span><span class="p-place">IX Concurso Nacional de Charangas · Sotrondio (Asturias)</span></li>
                 <li><span class="p-year">2022</span><span class="p-name">Primer Premio</span><span class="p-place">Concurso You Rock · Málaga</span></li>
+                <li><span class="p-year">2022</span><span class="p-name">Tercer Premio</span><span class="p-place">II Festival Nacional de Charangas Villa de Padul (Granada)</span></li>
                 <li><span class="p-year">2021</span><span class="p-name">Primer Premio</span><span class="p-place">Concurso You Rock · Málaga</span></li>
-                <li><span class="p-year">—</span><span class="p-name">Premio a la Obra Obligada</span><span class="p-place">Festival de Charangas Villa de Padul (Granada)</span></li>
-                <li><span class="p-year">—</span><span class="p-name">Tercer Premio</span><span class="p-place">II Festival Nacional de Charangas Villa de Padul (Granada)</span></li>
             </ul>
         </div>
     </section>
@@ -305,7 +305,7 @@
                     <div class="video-info"><h3>Pasacalles de exhibición</h3><p>Poza de la Sal · 2026 · Invitados</p></div>
                 </article>
             </div>
-            <p class="fine-print reveal">Los vídeos se reproducen desde YouTube: al pulsar uno, YouTube puede usar cookies. <a href="cookies.html">Más información</a>.</p>
+            <p class="fine-print reveal">Los vídeos se reproducen desde YouTube, que puede usar cookies. <a href="cookies.html">Más información</a>.</p>
         </div>
     </section>
 
@@ -419,10 +419,9 @@
                     </ol>
                     <ul class="contact-list">
                         <li><a id="contact-wa" target="_blank" rel="noopener"><span>WhatsApp</span><strong id="wa-text"></strong></a></li>
-                        <li><a id="contact-tel"><span>Teléfono</span><strong id="tel-text"></strong></a></li>
                         <li><a id="contact-mail"><span>Email</span><strong id="mail-text"></strong></a></li>
                         <li><a id="contact-ig" target="_blank" rel="noopener"><span>Instagram</span><strong>@charanga_nonina</strong></a></li>
-                        <li><a id="contact-tt" target="_blank" rel="noopener"><span>TikTok</span><strong>@charanganonina</strong></a></li>
+                        <li><a id="contact-tt" target="_blank" rel="noopener"><span>TikTok</span><strong>@charanga_nonina</strong></a></li>
                         <li><div><span>Zona</span><strong id="zona-text"></strong></div></li>
                     </ul>
                 </div>
@@ -497,7 +496,7 @@
                 </nav>
                 <nav aria-label="Información legal">
                     <h2>Legal</h2>
-                    <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a>
+                    <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a><button type="button" class="footer-link" data-cookie-settings>Preferencias de cookies</button>
                 </nav>
             </div>
             <p class="footer-word" aria-hidden="true">No Ni Ná</p>
@@ -529,9 +528,20 @@
         </form>
     </div>
 
+    <!-- ===== AVISO DE COOKIES ===== -->
+    <div class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+        <p class="consent-title" id="consent-title">🍪 Antes de que empiece la fiesta</p>
+        <p>Esta web no usa cookies de publicidad ni de análisis. Solo YouTube puede usarlas cuando reproduces nuestros vídeos. ¿Nos das permiso para cargarlos aquí? Puedes leer nuestra <a href="privacidad.html">política de privacidad</a> y la <a href="cookies.html">de cookies</a>.</p>
+        <div class="consent-actions">
+            <button type="button" class="btn btn-sm btn-ghost" data-consent="rechazar">Rechazar</button>
+            <button type="button" class="btn btn-sm btn-primary" data-consent="aceptar">Aceptar</button>
+        </div>
+    </div>
+
     <script defer src="vendor/gsap.min.js"></script>
     <script defer src="vendor/ScrollTrigger.min.js"></script>
     <script defer src="Scripts/config.js"></script>
+    <script defer src="Scripts/consent.js"></script>
     <script defer src="Scripts/videos.js"></script>
     <script defer src="Scripts/galeria.js"></script>
     <script defer src="Scripts/chatbot.js"></script>
