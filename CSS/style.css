@@ -392,7 +392,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-transform:
 /* ---------- Pie ---------- */
 .footer { border-top: 1px solid var(--line); padding: 4.5rem 0 2rem; overflow: hidden; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; }
-.footer-brand img { width: 156px; margin-bottom: 1rem; }
+.footer-brand img { width: 135px; height: auto; margin-bottom: 1.2rem; }
 .footer-brand p { color: var(--muted); margin: 0; max-width: 18rem; }
 .footer nav { display: flex; flex-direction: column; gap: .55rem; }
 .footer h2 { font-family: var(--font-body); font-size: .8rem; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-bottom: .5rem; }
